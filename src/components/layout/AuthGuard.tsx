@@ -23,7 +23,13 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (!user) return null;
+  if (!user) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <LoadingState message="Redirecting to sign in..." />
+      </div>
+    );
+  }
 
   return <>{children}</>;
 }
