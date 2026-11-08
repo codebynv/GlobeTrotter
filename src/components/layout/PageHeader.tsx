@@ -19,7 +19,7 @@ export function PageHeader({ title, description, breadcrumbs, actions }: PageHea
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="space-y-1.5">
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-1">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-1">
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={idx}>
                 {crumb.href ? (
@@ -27,7 +27,7 @@ export function PageHeader({ title, description, breadcrumbs, actions }: PageHea
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-slate-700 dark:text-slate-300 font-medium">{crumb.label}</span>
+                  <span aria-current="page" className="text-slate-700 dark:text-slate-300 font-medium">{crumb.label}</span>
                 )}
                 {idx < breadcrumbs.length - 1 && <ChevronRight className="h-3 w-3 text-slate-400" />}
               </React.Fragment>
