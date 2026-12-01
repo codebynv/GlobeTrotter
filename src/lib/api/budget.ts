@@ -92,9 +92,18 @@ export function computeBudgetMetrics(
   expenses: ExpenseRow[],
   activitiesCosts: { category: string; cost: number }[]
 ): BudgetBreakdown {
-  const start = new Date(startDate).getTime();
-  const end = new Date(endDate).getTime();
-  const diffDays = Math.max(1, Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1);
+  const parseUtcDate = (value: string): number => {
+    const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value);
+    if (!match) return Number.NaN;
+    const [, year, month, day] = match;
+    return Date.UTC(Number(year), Number(month) - 1, Number(day));
+  };
+
+  const start = parseUtcDate(startDate);
+  const end = parseUtcDate(endDate);
+  const diffDays = Number.isFinite(start) && Number.isFinite(end) && end >= start
+    ? Math.round((end - start) / 86400000) + 1
+    : 1;
 
   const totalExpenses = expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
   const totalActivitiesCost = activitiesCosts.reduce((sum, a) => sum + Number(a.cost || 0), 0);
