@@ -116,6 +116,10 @@ export async function createTrip(
   }
 ): Promise<{ data: FormattedTrip | null; error: string | null }> {
   try {
+    if (!trip.name?.trim()) {
+      return { data: null, error: 'Trip name is required.' };
+    }
+
     if (new Date(trip.endDate).getTime() < new Date(trip.startDate).getTime()) {
       return { data: null, error: 'End date must be on or after start date.' };
     }
