@@ -21,10 +21,20 @@ export interface FormattedTrip {
 }
 
 export function computeTripStatus(startDate: string, endDate: string): 'planning' | 'upcoming' | 'ongoing' | 'completed' {
+  const parseCalendarDate = (value: string): number => {
+    const [year, month, day] = value.split('-').map(Number);
+    if (!year || !month || !day) return Number.NaN;
+    return new Date(year, month - 1, day).getTime();
+  };
+
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const start = new Date(startDate).getTime();
-  const end = new Date(endDate).getTime();
+  const start = parseCalendarDate(startDate);
+  const end = parseCalendarDate(endDate);
+
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) {
+    return 'planning';
+  }
 
   if (today < start) {
     return 'upcoming';
