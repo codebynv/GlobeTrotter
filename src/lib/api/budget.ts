@@ -101,7 +101,7 @@ export function computeBudgetMetrics(
   activitiesCosts: { category: string; cost: number }[]
 ): BudgetBreakdown {
   const parseUtcDate = (value: string): number => {
-    const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value);
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
     if (!match) return Number.NaN;
     const [, year, month, day] = match;
     return Date.UTC(Number(year), Number(month) - 1, Number(day));
