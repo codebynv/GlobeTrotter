@@ -26,11 +26,7 @@ export interface BudgetBreakdown {
 
 export async function fetchTripExpenses(tripId: string): Promise<{ data: ExpenseRow[]; error: string | null }> {
   try {
-    if (!tripId?.trim()) return { data: null, error: 'Trip ID is required.' };
-    if (!expense.category?.trim()) return { data: null, error: 'Expense category is required.' };
-    if (!Number.isFinite(expense.amount) || expense.amount < 0) {
-      return { data: null, error: 'Expense amount must be a non-negative number.' };
-    }
+    if (!tripId?.trim()) return { data: [], error: 'Trip ID is required.' };
 
     const { data, error } = await supabase
       .from('expenses')
