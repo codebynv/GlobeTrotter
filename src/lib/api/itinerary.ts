@@ -175,12 +175,21 @@ export async function swapTripStopOrder(
 ): Promise<{ error: string | null }> {
   try {
     // Swap using a temporary offset to satisfy the unique_trip_stop_order constraint
-    const tempOrder = 999999;
-    await supabase.from('trip_stops').update({ stop_order: tempOrder }).eq('id', stopA.id);
-    await supabase.from('trip_stops').update({ stop_order: stopA.order }).eq('id', stopB.id);
-    const { error } = await supabase.from('trip_stops').update({ stop_order: stopB.order }).eq('id', stopA.id);
+    if (stopA.id === stopB.id) return { error: null };
+    if (stopA.order === stopB.order) return { error: null };
 
-    if (error) return { error: error.message };
+    const tempOrder = 999999;
+    const first = await supabase.from('trip_stops').update({ stop_order: tempOrder }).eq('trip_id', tripId).eq('id', stopA.id);
+    if (first.error) return { error: first.error.message };
+
+    const second = await supabase.from('trip_stops').update({ stop_order: stopA.order }).eq('trip_id', tripId).eq('id', stopB.id);
+    if (second.error) {
+      await supabase.from('trip_stops').update({ stop_order: stopA.order }).eq('trip_id', tripId).eq('id', stopA.id);
+      return { error: second.error.message };
+    }
+
+    const third = await supabase.from('trip_stops').update({ stop_order: stopB.order }).eq('trip_id', tripId).eq('id', stopA.id);
+    if (third.error) return { error: third.error.message };
     return { error: null };
   } catch (err: any) {
     return { error: err.message || 'Failed to reorder stops' };
