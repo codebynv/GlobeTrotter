@@ -440,3 +440,17 @@ Core functionality implemented across:
 [🚀 Live Demo](https://globetrotter-app-lime.vercel.app/) · [📦 Repository](https://github.com/codebynv/GlobeTrotter)
 
 </div>
+
+## Trip-planning validation checklist
+
+When changing a trip or itinerary workflow, verify the full lifecycle rather than only the happy path:
+
+- Create a trip with valid start and end dates.
+- Add, edit, reorder, and remove itinerary items.
+- Check that date ranges and destination associations remain consistent after edits.
+- Verify budget totals after adding or removing planned activities.
+- Test empty, loading, and error states for Supabase-backed data.
+- Confirm that refresh and a new session preserve saved trip data as expected.
+
+For database or environment changes, document the required setup in the pull request and keep secrets out of the repository.
+
