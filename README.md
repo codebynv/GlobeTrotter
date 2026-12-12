@@ -454,3 +454,6 @@ When changing a trip or itinerary workflow, verify the full lifecycle rather tha
 
 For database or environment changes, document the required setup in the pull request and keep secrets out of the repository.
 
+## Trip data integrity checks
+
+When updating trip planning features, check that dates, destination stops, activities, and budget totals remain consistent after create, edit, reorder, and delete operations. Verify that an activity remains associated with the correct destination after stops are reordered. For Supabase-backed changes, test both an empty result and a failed request, and confirm that saved data is still present after a page refresh.
