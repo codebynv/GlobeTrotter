@@ -457,3 +457,13 @@ For database or environment changes, document the required setup in the pull req
 ## Trip data integrity checks
 
 When updating trip planning features, check that dates, destination stops, activities, and budget totals remain consistent after create, edit, reorder, and delete operations. Verify that an activity remains associated with the correct destination after stops are reordered. For Supabase-backed changes, test both an empty result and a failed request, and confirm that saved data is still present after a page refresh.
+
+## Trip ownership and date-boundary review
+
+For changes involving saved trips or itinerary dates, verify both access boundaries and calendar behavior:
+
+- Confirm a signed-in user can read and modify only trips they are authorized to access.
+- Check that public sharing exposes only the intended trip fields and does not grant edit access.
+- Test trips that begin or end on the same date, cross month boundaries, and span a year boundary.
+- Keep date-only itinerary values consistent across browser time zones; avoid shifting a planned day because of implicit UTC conversion.
+- Recalculate budget summaries from the saved itinerary after edits rather than relying only on stale client state.
