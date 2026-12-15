@@ -467,3 +467,13 @@ For changes involving saved trips or itinerary dates, verify both access boundar
 - Test trips that begin or end on the same date, cross month boundaries, and span a year boundary.
 - Keep date-only itinerary values consistent across browser time zones; avoid shifting a planned day because of implicit UTC conversion.
 - Recalculate budget summaries from the saved itinerary after edits rather than relying only on stale client state.
+
+## Shared-trip privacy review
+
+Before publishing a trip through a share link, verify the intended visibility boundary:
+
+- Confirm that private notes and account-specific fields are not included in the public response.
+- Test an expired, invalid, or revoked share link.
+- Ensure a visitor without edit permission cannot change itinerary items or budget values.
+- Check that copied trips are independent records and edits do not affect the source trip.
+- Verify that unsharing a trip takes effect on subsequent requests, not only in the current browser session.
