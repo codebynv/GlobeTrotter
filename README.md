@@ -477,3 +477,7 @@ Before publishing a trip through a share link, verify the intended visibility bo
 - Ensure a visitor without edit permission cannot change itinerary items or budget values.
 - Check that copied trips are independent records and edits do not affect the source trip.
 - Verify that unsharing a trip takes effect on subsequent requests, not only in the current browser session.
+
+## Itinerary change review
+
+When a trip plan is edited, verify that the affected day, destination order, dates, and linked activities remain consistent. Check how the interface handles removed stops and empty days, and make sure shared views do not expose private trip details unexpectedly.
