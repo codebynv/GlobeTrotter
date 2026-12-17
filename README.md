@@ -481,3 +481,7 @@ Before publishing a trip through a share link, verify the intended visibility bo
 ## Itinerary change review
 
 When a trip plan is edited, verify that the affected day, destination order, dates, and linked activities remain consistent. Check how the interface handles removed stops and empty days, and make sure shared views do not expose private trip details unexpectedly.
+
+## Budget calculation checks
+
+For itinerary budget changes, verify how costs are grouped by trip and currency. Test missing prices, zero-cost activities, edited or deleted stops, and rounding so the displayed total reflects the current saved itinerary.
