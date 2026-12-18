@@ -485,3 +485,7 @@ When a trip plan is edited, verify that the affected day, destination order, dat
 ## Budget calculation checks
 
 For itinerary budget changes, verify how costs are grouped by trip and currency. Test missing prices, zero-cost activities, edited or deleted stops, and rounding so the displayed total reflects the current saved itinerary.
+
+## Trip sharing lifecycle
+
+Review the complete sharing lifecycle: create a share link, open it as a visitor, revoke it, and try the same link again. Confirm that the server enforces the current sharing state and that revocation is not only a client-side display change.
