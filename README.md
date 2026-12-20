@@ -489,3 +489,14 @@ For itinerary budget changes, verify how costs are grouped by trip and currency.
 ## Trip sharing lifecycle
 
 Review the complete sharing lifecycle: create a share link, open it as a visitor, revoke it, and try the same link again. Confirm that the server enforces the current sharing state and that revocation is not only a client-side display change.
+
+## Itinerary date-boundary review
+
+Check itinerary behavior around calendar boundaries:
+
+- Confirm the trip start date is not later than the end date.
+- Test an itinerary that begins and ends on the same day.
+- Review activities scheduled close to midnight and across time zones.
+- Ensure date changes do not silently move an activity to a different trip day.
+- Keep displayed dates consistent between itinerary views, summaries, and shared trip pages.
+- Explain invalid date combinations before saving rather than silently correcting them.
