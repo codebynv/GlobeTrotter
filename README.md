@@ -500,3 +500,14 @@ Check itinerary behavior around calendar boundaries:
 - Ensure date changes do not silently move an activity to a different trip day.
 - Keep displayed dates consistent between itinerary views, summaries, and shared trip pages.
 - Explain invalid date combinations before saving rather than silently correcting them.
+
+## Itinerary edit and deletion safeguards
+
+Review what happens when a saved trip or activity is changed:
+
+- Confirm an edit updates the intended itinerary item rather than creating a duplicate.
+- Check that deleting an activity does not remove unrelated trip data.
+- Make destructive actions clear before they are confirmed.
+- Recalculate trip summaries after an activity or destination is removed.
+- Handle edits to a trip that is currently shared with another viewer.
+- Keep the user informed when a change cannot be saved.
