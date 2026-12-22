@@ -511,3 +511,8 @@ Review what happens when a saved trip or activity is changed:
 - Recalculate trip summaries after an activity or destination is removed.
 - Handle edits to a trip that is currently shared with another viewer.
 - Keep the user informed when a change cannot be saved.
+
+
+## Itinerary Time-Zone Display
+
+Store itinerary timestamps in a consistent machine-readable time standard and retain the destination's time-zone identifier for display. Show local departure and arrival times with clear zone context, especially when a trip crosses time zones or daylight-saving transitions. Validate date boundaries when editing multi-city schedules.
