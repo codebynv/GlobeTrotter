@@ -516,3 +516,8 @@ Review what happens when a saved trip or activity is changed:
 ## Itinerary Time-Zone Display
 
 Store itinerary timestamps in a consistent machine-readable time standard and retain the destination's time-zone identifier for display. Show local departure and arrival times with clear zone context, especially when a trip crosses time zones or daylight-saving transitions. Validate date boundaries when editing multi-city schedules.
+
+
+## Currency Conversion Transparency
+
+Store the original trip cost with its currency and keep converted display values separate. Record the exchange-rate source and effective date when conversion is used, and make it clear that displayed totals may change with rates. Avoid summing amounts from different currencies without conversion.
