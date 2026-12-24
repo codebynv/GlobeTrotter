@@ -521,3 +521,8 @@ Store itinerary timestamps in a consistent machine-readable time standard and re
 ## Currency Conversion Transparency
 
 Store the original trip cost with its currency and keep converted display values separate. Record the exchange-rate source and effective date when conversion is used, and make it clear that displayed totals may change with rates. Avoid summing amounts from different currencies without conversion.
+
+
+## Itinerary Conflict Detection
+
+Validate that a proposed activity does not overlap another activity in the same itinerary, accounting for its start and end times. Include travel or transfer buffers where relevant, and distinguish a confirmed conflict from a tight connection warning. Re-run validation after edits to dates, times, or destinations.
