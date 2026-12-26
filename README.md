@@ -526,3 +526,8 @@ Store the original trip cost with its currency and keep converted display values
 ## Itinerary Conflict Detection
 
 Validate that a proposed activity does not overlap another activity in the same itinerary, accounting for its start and end times. Include travel or transfer buffers where relevant, and distinguish a confirmed conflict from a tight connection warning. Re-run validation after edits to dates, times, or destinations.
+
+
+## Transfer Buffer Planning
+
+Allow realistic transfer time between activities in different parts of a city or between transport modes. Keep travel duration distinct from the activity's scheduled time, flag plans with insufficient buffers, and let users review the assumption used for each transfer. Recheck buffers when a destination or transport option changes.
