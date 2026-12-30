@@ -531,3 +531,8 @@ Validate that a proposed activity does not overlap another activity in the same 
 ## Transfer Buffer Planning
 
 Allow realistic transfer time between activities in different parts of a city or between transport modes. Keep travel duration distinct from the activity's scheduled time, flag plans with insufficient buffers, and let users review the assumption used for each transfer. Recheck buffers when a destination or transport option changes.
+
+
+## Accommodation Check-In and Check-Out
+
+Store accommodation check-in and check-out dates separately from the overall trip dates. Validate that the check-out follows check-in, show local property times clearly, and flag gaps or overlaps when a traveler changes cities. Include enough arrival and departure context to help users plan transport around property policies.
