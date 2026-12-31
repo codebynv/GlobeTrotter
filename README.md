@@ -541,3 +541,8 @@ Store accommodation check-in and check-out dates separately from the overall tri
 ## Trip Budget Categories
 
 Break the trip budget into useful categories such as transport, accommodation, meals, activities, and contingency. Keep planned and actual amounts distinct, preserve each expense's currency, and show how category totals contribute to the overall estimate. Recalculate summaries after itinerary or expense edits without losing manually entered amounts.
+
+
+## Trip Budget Categories
+
+Break the trip budget into useful categories such as transport, accommodation, meals, activities, and contingency. Keep planned and actual amounts distinct, preserve each expense's currency, and show how category totals contribute to the overall estimate. Recalculate summaries after itinerary or expense edits without losing manually entered amounts.
