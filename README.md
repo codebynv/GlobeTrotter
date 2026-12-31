@@ -546,3 +546,8 @@ Break the trip budget into useful categories such as transport, accommodation, m
 ## Trip Budget Categories
 
 Break the trip budget into useful categories such as transport, accommodation, meals, activities, and contingency. Keep planned and actual amounts distinct, preserve each expense's currency, and show how category totals contribute to the overall estimate. Recalculate summaries after itinerary or expense edits without losing manually entered amounts.
+
+
+## Transport Booking Reference Management
+
+Keep booking references attached to the relevant transport segment and label the provider or service clearly. Avoid exposing sensitive booking details in public itinerary views, and make it easy to distinguish confirmed reservations from tentative plans. Validate reference edits and preserve the trip history when a booking changes.
