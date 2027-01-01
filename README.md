@@ -551,3 +551,8 @@ Break the trip budget into useful categories such as transport, accommodation, m
 ## Transport Booking Reference Management
 
 Keep booking references attached to the relevant transport segment and label the provider or service clearly. Avoid exposing sensitive booking details in public itinerary views, and make it easy to distinguish confirmed reservations from tentative plans. Validate reference edits and preserve the trip history when a booking changes.
+
+
+## Itinerary Collaboration Permissions
+
+Define which collaborators can view, edit, invite others, or manage a shared itinerary. Apply permissions consistently to itinerary items, notes, and booking details, and make the current access level visible to the owner. Test permission changes and invitation revocation against both existing and newly added content.
